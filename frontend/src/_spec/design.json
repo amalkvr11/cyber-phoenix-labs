@@ -1,0 +1,203 @@
+{
+  "aesthetic": "linear.app-inspired",
+  "layout_archetype": "bento",
+  "design_reference": "linear.app",
+  "fonts": {
+    "display": {
+      "family": "Linear Display",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Linear Text",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#5e6ad2",
+      "bg": "#010102",
+      "border": "#23252a",
+      "primary": "#5e6ad2",
+      "scheme": "dark",
+      "secondary": "#5e6ad2",
+      "text": "#f7f8f8"
+    },
+    "typography": {
+      "bodyFont": "Linear Text",
+      "displayFont": "Linear Display",
+      "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "20px (rounded-xl for cards/buttons)",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "subtle dark drop with accent edge",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Site-wide navigation and user state display.",
+      "props": []
+    },
+    {
+      "name": "Sidebar",
+      "path": "src/components/Sidebar.jsx",
+      "purpose": "Condensed navigation for primary panels; switches between sections smoothly.",
+      "props": []
+    },
+    {
+      "name": "LoginModal",
+      "path": "src/components/LoginModal.jsx",
+      "purpose": "Authenticate user with credentials, Face MFA, or trigger forgot password flow.",
+      "props": []
+    },
+    {
+      "name": "DashboardMetricsCard",
+      "path": "src/components/DashboardMetricsCard.jsx",
+      "purpose": "Show key IDS health stats and system load at a glance.",
+      "props": []
+    },
+    {
+      "name": "CameraFeedSection",
+      "path": "src/components/CameraFeedSection.jsx",
+      "purpose": "Monitor live activity near protected areas directly from dashboard.",
+      "props": []
+    },
+    {
+      "name": "SystemControlsPanel",
+      "path": "src/components/SystemControlsPanel.jsx",
+      "purpose": "Allow operator to quickly control core security system functions.",
+      "props": []
+    },
+    {
+      "name": "WAFStatusCard",
+      "path": "src/components/WAFStatusCard.jsx",
+      "purpose": "Quick view and toggle of Web Application Firewall, plus recent stats.",
+      "props": []
+    },
+    {
+      "name": "AuditTrailSection",
+      "path": "src/components/AuditTrailSection.jsx",
+      "purpose": "Show system activity history for security compliance.",
+      "props": []
+    },
+    {
+      "name": "IncidentsListSection",
+      "path": "src/components/IncidentsListSection.jsx",
+      "purpose": "Highlight security threats and status at a glance.",
+      "props": []
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Brand and legal info.",
+      "props": []
+    },
+    {
+      "name": "AuthModal",
+      "path": "src/components/AuthModal.jsx",
+      "purpose": "App-wide login/signup dialog. This is the SINGLE auth surface — no /login route exists in this project.",
+      "props": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "Sidebar",
+        "LoginModal",
+        "DashboardMetricsCard",
+        "CameraFeedSection",
+        "SystemControlsPanel",
+        "WAFStatusCard",
+        "AuditTrailSection",
+        "IncidentsListSection",
+        "Footer"
+      ],
+      "layout_plan": [
+        {
+          "section": "hero",
+          "composition": "Asymmetric hero: oversized headline top-left with a primary CTA; a live metric/stat tile anchored bottom-right. Not centered."
+        },
+        {
+          "section": "bento-grid",
+          "composition": "Modular grid of UNEQUAL tiles — one large feature tile spanning 2 columns/rows, plus smaller tiles (a stat, a short quote, an image, a mini-feature). Varied sizes, never a uniform 3-up."
+        },
+        {
+          "section": "showcase",
+          "composition": "Wide product/feature band: large mockup or visual on a tinted surface, supporting copy beside it."
+        },
+        {
+          "section": "proof",
+          "composition": "Single full-width row: logo strip or 3–4 large stat numerals with small labels."
+        },
+        {
+          "section": "cta",
+          "composition": "Full-width CTA band, left-aligned headline + button on a brand-tinted surface."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Dashboard",
+      "route": "#dashboard"
+    },
+    {
+      "label": "Security",
+      "route": "#security"
+    },
+    {
+      "label": "System",
+      "route": "#system"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Dashboard",
+      "route": "#dashboard"
+    },
+    {
+      "label": "Security",
+      "route": "#security"
+    },
+    {
+      "label": "System",
+      "route": "#system"
+    }
+  ],
+  "primary_cta": {
+    "label": "Get Started",
+    "target_route": "#auth-modal"
+  },
+  "auth_pattern": "modal",
+  "notes": "TYPOGRAPHY (from the linear.app design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"Linear Display\" for headings/hero, body \"Linear Text\" for body/labels. These are proprietary/system fonts — do NOT add a Google Fonts \u003clink\u003e; the system fallback baked into the stack is intentional and correct. Never substitute a serif.\n\nDesign DNA: Linear.app inspired enterprise security; deep canvas #010102, surface #0f1011, accent #5e6ad2, sharp hairline borders #23252a, dense compact cards, smooth grid layouts, pill-shaped buttons, sharp sans-serif typography, high contrast accessibility.. Animation: Framer Motion throughout, fade/slide/stagger for cards and controls, responsive transitions. Interaction: hover, focus, active, touch tap with accent pop. Color scheme: dark.\n\nLAYOUT ARCHETYPE: bento — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: linear.app — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Linear-design-analysis\ndescription: \"A near-black product-focused marketing canvas built around #010102 (the deepest dark surface of any tool in this collection), light gray text (#f7f8f8), and the signature Linear lavender-blue (#5e6ad2) used as the single chromatic accent. The system reads as software-craft documentation: dense, technical, and quietly luxurious. Display type is set in the Linear custom sans (SF Pro Display fallback) at 500–700 with measured negative tracking. Cards live as charcoal panels (#0f1011) with hairline borders. The accent lavender appears on the brand mark, focus rings, and a few intentional CTAs — never decoratively. Page rhythm leans on product UI screenshots framed in dark panels rather than atmospheric color.\"\n\ncolors:\n  primary: \"#5e6ad2\"\n  on-primary: \"#ffffff\"\n  primary-hover: \"#828fff\"\n  primary-focus: \"#5e69d1\"\n  ink: \"#f7f8f8\"\n  ink-muted: \"#d0d6e0\"\n  ink-subtle: \"#8a8f98\"\n  ink-tertiary: \"#62666d\"\n  canvas: \"#010102\"\n  surface-1: \"#0f1011\"\n  surface-2: \"#141516\"\n  surface-3: \"#18191a\"\n  surface-4: \"#191a1b\"\n  hairline: \"#23252a\"\n  hairline-strong: \"#34343a\"\n  hairline-tertiary: \"#3e3e44\"\n  inverse-canvas: \"#ffffff\"\n  inverse-surface-1: \"#f5f6f6\"\n  inverse-surface-2: \"#f6f7f7\"\n  inverse-ink: \"#000000\"\n  brand-secure: \"#7a7fad\"\n  semantic-success: \"#27a644\"\n  semantic-overlay: \"#000000\"\n\ntypography:\n  display-xl:\n    fontFamily: Linear Display\n    fontSize: 80px\n    fontWeight: 600\n    lineHeight: 1.05\n    letterSpacing: -3.0px\n  display-lg:\n    fontFamily: Linear Display\n    fontSize: 56px\n    fontWeight: 600\n    lineHeight: 1.10\n    letterSpacing: -1.8px\n  display-md:\n    fontFamily: Linear Display\n    fontSize: 40px\n    fontWeight: 600\n    lineHeight: 1.15\n    letterSpacing: -1.0px\n  headline:\n    fontFamily: Linear Display\n    fontSize: 28px\n    fontWeight: 600\n    lineHeight: 1.20\n    letterSpacing: -0.6px\n  card-title:\n    fontFamily: Linear Display\n    fontSize: 22px\n    fontWeight: 500\n    lineHeight: 1.25\n    letterSpacing: -0.4px\n  subhead:\n    fontFamily: Linear Display\n    fontSize: 20px\n    fontWeight: 400\n    lineHeight: 1.40\n    letterSpacing: -0.2px\n  body-lg:\n    fontFamily: Linear Text\n    fontSize: 18px\n    fontWeight: 400\n    lineHeight: 1.50\n    letterSpacing: -0.1px\n  body:\n    fontFamily: Linear Text\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 1.50\n    letterSpacing: -0.05px\n  body-sm:\n    fontFamily: Linear Text\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 1.50\n    letterSpacing: 0\n  caption:\n    fontFamily: Linear Text\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 1.40\n    letterSpacing: 0\n  button:\n    fontFamily: Linear Text\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 1.20\n    letterSpacing: 0\n  eyebrow:\n    fontFamily: Linear Text\n    fontSize: 13px\n    fontWeight: 500\n    lineHeight: 1.30\n    letterSpacing: 0.4px\n  mono:\n    fontFamily: Linear Mono\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 1.50\n    letterSpacing: 0\n\nrounded:\n  xs: 4px\n  sm: 6px\n  md: 8px\n  lg: 12px\n  xl: 16px\n  xxl: 24px\n  pill: 9999px\n  full: 9999px\n\nspacing:\n  xxs: 4px\n  xs: 8px\n  sm: 12px\n  md: 16px\n  lg: 24px\n  xl: 32px\n  xxl: 48px\n  section: 96px\n\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 14px\n  button-primary-pressed:\n    backgroundColor: \"{colors.primary-focus}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n  button-primary-hover:\n    backgroundColor: \"{colors.primary-hover}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n  button-secondary:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 14px\n  button-tertiary:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 14px\n  button-inverse:\n    backgroundColor: \"{colors.inverse-canvas}\"\n    textColor: \"{colors.inverse-ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 14px\n  pricing-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.lg}\"\n    padding: 24px\n  pricing-card-featured:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.lg}\"\n    padding: 24px\n  feature-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.lg}\"\n    padding: 24px\n  product-screenshot-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.xl}\"\n    padding: 24px\n  testimonial-card:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-lg}\"\n    rounded: \"{rounded.lg}\"\n    padding: 32px\n  customer-logo-tile:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-subtle}\"\n    typography: \"{typography.caption}\"\n    rounded: \"{rounded.xs}\"\n    padding: 16px\n  text-input:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 12px\n  text-input-focused:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.md}\"\n    padding: 8px 12px\n  pricing-tab-default:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-subtle}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 6px 14px\n  pricing-tab-selected:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.pill}\"\n    padding: 6px 14px\n  cta-banner:\n    backgroundColor: \"{colors.surface-1}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.headline}\"\n    rounded: \"{rounded.lg}\"\n    padding: 48px\n  changelog-row:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.xs}\"\n    padding: 24px 0\n  status-badge:\n    backgroundColor: \"{colors.surface-2}\"\n    textColor: \"{colors.ink-muted}\"\n    typography: \"{typography.caption}\"\n    rounded: \"{rounded.pill}\"\n    padding: 2px 8px\n  top-nav:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm}\"\n    rounded: \"{rounded.xs}\"\n    height: 56px\n  footer:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink-subtle}\"\n    typography: \"{typography.caption}\"\n    rounded: \"{rounded.xs}\"\n    padding: 64px 32px\n---\n\n## Overview\n\nLinear's marke\n…(brief truncated)\n"
+}

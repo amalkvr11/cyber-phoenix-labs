@@ -1,0 +1,458 @@
+{
+  "project_metadata": {
+    "project_name": "security-dashboard-solutions",
+    "project_category": "Enterprise Security Dashboard",
+    "description": "A fully responsive, Linear.app-inspired enterprise security web dashboard for IDS management, featuring metrics, camera feeds, system controls, WAF status, audit logs, and incidents in a single cohesive dark-mode landing page. Secure login (with Face MFA and forgot password), collapsible sidebar, Framer Motion animations, and sharp dark design DNA ensure ease-of-use and security operator efficiency.",
+    "core_purpose": "Deliver a modern, dark-themed IDS Enterprise Security dashboard UI with authentication, metric monitoring, security controls, and incident review.",
+    "target_audience": "Enterprise security teams, SOC operators, and organizational IT admins",
+    "key_features": [
+      "Framer Motion animated dark theme dashboard UI",
+      "Collapsible sidebar navigation",
+      "Login modal with Face MFA and forgot password",
+      "Dashboard metrics, live camera feed, system controls",
+      "Security panels for WAF, audit trail, and incidents",
+      "Fully responsive and mobile-ready layout",
+      "Linear.app inspired styling and sharp card grid"
+    ]
+  },
+  "brand_facts": {
+    "business_name": "IDS Enterprise Security Dashboard",
+    "tagline": "",
+    "phones": [],
+    "emails": [],
+    "whatsapp": "",
+    "addresses": [],
+    "locations": [],
+    "services": [],
+    "social_links": null,
+    "extra_facts": null
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Single unified landing and functional dashboard for IDS Enterprise Security management with dark, modern UI.",
+        "description": "The Home page is a full-featured IDS Enterprise Security dashboard. At the top, a fixed dark header with navigation and logo. The left side features a collapsible sidebar for section navigation. Main content is a responsive 2-column grid: left displays DashboardMetricsCard, CameraFeedSection, and SystemControlsPanel; right displays WAFStatusCard, AuditTrailSection, and IncidentsListSection. Login modal overlays the page as needed for authentication, including Face MFA simulation and forgot password flows. Each section is a surface card (#0f1011), sharply separated by #23252a hairlines, rounded-xl, dense compact info. Framer Motion animates section mounts, pop effects on controls, and modal transitions. The app has a strong Linear-app aesthetic in deep dark mode with accent #5e6ad2, and is fully responsive down to mobile, where nav and grid stack vertically.",
+        "sections": [
+          "Header",
+          "Sidebar",
+          "LoginModal",
+          "DashboardMetricsCard",
+          "CameraFeedSection",
+          "SystemControlsPanel",
+          "WAFStatusCard",
+          "AuditTrailSection",
+          "IncidentsListSection",
+          "Footer"
+        ],
+        "content_notes": "Entire app is rendered as a single-page dashboard with internal navigation via sidebar/header. Login is via modal triggered automatically if user is unauthenticated. The dashboard is composed of metrics, camera feed, system controls, WAF, audit trail, and incidents, each as a dedicated card/section, laid out in a 2-column grid (desktop), stacked on mobile. Collapsible sidebar for navigation. Framer Motion animate-in for all main sections. All backend API calls are wired to live data. Fully responsive layout switches to vertical stack below 900px. Security panels (WAF, Audit, Incidents) are scroll anchors and appear as dedicated cards. Login (with Face MFA and Forgot Password) is accessible via modal for unauthenticated users.",
+        "data_needs": [
+          "GET /api/metrics",
+          "GET /api/camera-feed",
+          "POST /api/system/controls",
+          "GET /api/waf/status",
+          "GET /api/audit-trail",
+          "GET /api/incidents"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header+sidebar",
+      "position": "top-fixed",
+      "style": "framer linear-app inspired, dark, accent underlines, responsive collapse",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Dashboard",
+          "route": "#dashboard"
+        },
+        {
+          "label": "Security",
+          "route": "#security"
+        },
+        {
+          "label": "System",
+          "route": "#system"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Linear.app inspired enterprise security; deep canvas #010102, surface #0f1011, accent #5e6ad2, sharp hairline borders #23252a, dense compact cards, smooth grid layouts, pill-shaped buttons, sharp sans-serif typography, high contrast accessibility.",
+      "color_scheme": "dark",
+      "primary_color": "#010102",
+      "secondary_color": "#0f1011",
+      "accent_color": "#5e6ad2",
+      "font_family": "Inter, Helvetica, Arial, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "20px (rounded-xl for cards/buttons)",
+      "shadow_style": "subtle dark drop with accent edge",
+      "animation_style": "Framer Motion throughout, fade/slide/stagger for cards and controls, responsive transitions",
+      "interaction_style": "hover, focus, active, touch tap with accent pop"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "header",
+        "description": "A fixed-height, dark, full-width header using canvas #010102, height 56px, with logo/title left, navigation buttons to scroll to Dashboard, Security, and System, and user avatar/login state at the right. Framer Motion for docking/fade-in, with sharp accent #5e6ad2 underline on active route. Responsive: hamburger menu shuffles nav into sidebar below 900px. Hairline border-bottom #23252a.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Site-wide navigation and user state display.",
+        "props": []
+      },
+      {
+        "component_name": "Sidebar",
+        "type": "aside",
+        "description": "Collapsible, vertical sidebar on the left (64px collapsed, 220px expanded), using surface card #0f1011 with subtle #23252a borders, containing icon nav for Dashboard, Security (WAF, Audit, Incidents), System. Expand/collapse toggle at top. Smooth width animation via Framer Motion. Always visible on desktop; on mobile, appears via hamburger from header.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Condensed navigation for primary panels; switches between sections smoothly.",
+        "props": []
+      },
+      {
+        "component_name": "LoginModal",
+        "type": "modal",
+        "description": "Dark modal overlay, centers a card with login form over blurred background. Fields for email, password, Face MFA scan (simulated), and 'Forgot password' link with animated underline on hover. Button is full-width, accent #5e6ad2, pill-shaped, with loading state. Conditional display for Face MFA scan input (camera icon, animated border pulse). Option to switch between login and forgot password view with Framer Motion fade slide.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Authenticate user with credentials, Face MFA, or trigger forgot password flow.",
+        "props": []
+      },
+      {
+        "component_name": "DashboardMetricsCard",
+        "type": "section",
+        "description": "Grid of surface cards (#0f1011, border #23252a, padding 16px, round-xl) displaying real-time metrics for CPU, memory, intrusion attempt count, and uptime. Bold accent numbers (#5e6ad2) and small dark-subtext labels. Enter with Framer Motion stagger/fade animation. Responsive: stacks to one card-per-row at mobile breakpoints.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show key IDS health stats and system load at a glance.",
+        "props": []
+      },
+      {
+        "component_name": "CameraFeedSection",
+        "type": "section",
+        "description": "Surface card with embedded live video feed (simulated via looping sample or placeholder if unavailable), dark background, subtle #23252a border, with rounded corners and small timestamp badge at top right. Includes play/stop controls and fullscreen toggle with smooth animated icon transitions. Responsive aspect ratio (16:9).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Monitor live activity near protected areas directly from dashboard.",
+        "props": []
+      },
+      {
+        "component_name": "SystemControlsPanel",
+        "type": "section",
+        "description": "Card containing actionable controls: enable/disable system (toggle), trigger lockdown (accent #5e6ad2 button), and status feedback banners (success/error, with Framer Motion slide-in transitions). All controls in a vertical stack with clarity icons, tactile hover states, and descriptive tooltips. Responsive: buttons stack vertically on narrow screens.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Allow operator to quickly control core security system functions.",
+        "props": []
+      },
+      {
+        "component_name": "WAFStatusCard",
+        "type": "section",
+        "description": "Mini card showing current WAF state: shield icon, on/off pill, blocked request count badge. Styled with accent for on, muted for off. Hover reveal: see recent WAF log activity. Framer Motion pop on toggle/interactivity.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Quick view and toggle of Web Application Firewall, plus recent stats.",
+        "props": []
+      },
+      {
+        "component_name": "AuditTrailSection",
+        "type": "section",
+        "description": "Scrollable card (max-height: 300px, surface #0f1011) with dense list of recent audit trail entries. Each entry: date, actor, brief action, separated by hairline #23252a. Fade-in staggered on load, smooth scroll bar. Responsive: expands to full width on mobile.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show system activity history for security compliance.",
+        "props": []
+      },
+      {
+        "component_name": "IncidentsListSection",
+        "type": "section",
+        "description": "Card displaying recent incident summaries as a vertical list: severity color-coded badge, title, timestamp, status pill. Expand/collapse for details using Framer Motion. Alerts animating in when new. Priority visuals for critical incidents (pulsing border). Responsive stacking.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Highlight security threats and status at a glance.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "footer",
+        "description": "Dense, flat dark (#0f1011) footer with tiny logo/text left, copyright right. Hairline border-top #23252a. Responsive columns collapse to stack on small screens.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Brand and legal info.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": true,
+      "max_width": "1440px",
+      "spacing": "24px grid gutter",
+      "footer_links": [
+        {
+          "label": "Dashboard",
+          "route": "#dashboard"
+        },
+        {
+          "label": "Security",
+          "route": "#security"
+        },
+        {
+          "label": "System",
+          "route": "#system"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/metrics",
+        "method": "GET",
+        "purpose": "Fetch latest IDS system metrics for the dashboard (CPU, memory, intrusion counts, etc.).",
+        "request_body": "",
+        "response": "{ \"cpu_usage\": float, \"memory_usage\": float, \"intrusion_attempts\": int, \"uptime\": string, \"camera_active\": bool }",
+        "auth": false,
+        "used_by": [
+          "DashboardMetricsCard"
+        ]
+      },
+      {
+        "endpoint": "/api/camera-feed",
+        "method": "GET",
+        "purpose": "Retrieve the live video camera feed URL or stream for security monitoring.",
+        "request_body": "",
+        "response": "{ \"feed_url\": string }",
+        "auth": false,
+        "used_by": [
+          "CameraFeedSection"
+        ]
+      },
+      {
+        "endpoint": "/api/system/controls",
+        "method": "POST",
+        "purpose": "Send control actions to the IDS system (e.g., enable/disable, trigger lockdown, acknowledge alerts).",
+        "request_body": "{ \"action\": string }",
+        "response": "{ \"success\": bool, \"message\": string }",
+        "auth": false,
+        "used_by": [
+          "SystemControlsPanel"
+        ]
+      },
+      {
+        "endpoint": "/api/waf/status",
+        "method": "GET",
+        "purpose": "Fetch the current status of the WAF (Web Application Firewall).",
+        "request_body": "",
+        "response": "{ \"enabled\": bool, \"blocked_requests\": int }",
+        "auth": false,
+        "used_by": [
+          "WAFStatusCard"
+        ]
+      },
+      {
+        "endpoint": "/api/audit-trail",
+        "method": "GET",
+        "purpose": "Get the latest audit trail logs for the IDS system.",
+        "request_body": "",
+        "response": "{ \"logs\": [ { \"timestamp\": string, \"user\": string, \"action\": string } ] }",
+        "auth": false,
+        "used_by": [
+          "AuditTrailSection"
+        ]
+      },
+      {
+        "endpoint": "/api/incidents",
+        "method": "GET",
+        "purpose": "Fetch the most recent security incidents detected by the IDS.",
+        "request_body": "",
+        "response": "{ \"incidents\": [ { \"id\": int, \"title\": string, \"severity\": string, \"timestamp\": string, \"status\": string } ] }",
+        "auth": false,
+        "used_by": [
+          "IncidentsListSection"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "face_mfa_enabled",
+              "type": "bool"
+            },
+            {
+              "name": "created_at",
+              "type": "time.Time"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "email (unique)"
+          ]
+        },
+        {
+          "model_name": "AuditLog",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "timestamp",
+              "type": "time.Time"
+            },
+            {
+              "name": "user",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "timestamp"
+          ]
+        },
+        {
+          "model_name": "Incident",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "severity",
+              "type": "string"
+            },
+            {
+              "name": "timestamp",
+              "type": "time.Time"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "timestamp"
+          ]
+        },
+        {
+          "model_name": "Metric",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "cpu_usage",
+              "type": "float64"
+            },
+            {
+              "name": "memory_usage",
+              "type": "float64"
+            },
+            {
+              "name": "intrusion_attempts",
+              "type": "int"
+            },
+            {
+              "name": "uptime",
+              "type": "string"
+            },
+            {
+              "name": "camera_active",
+              "type": "bool"
+            },
+            {
+              "name": "recorded_at",
+              "type": "time.Time"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "recorded_at"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "password+mfa",
+      "providers": [
+        "internal"
+      ],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom (single page: /)",
+      "styling": "Tailwind CSS v4, custom variables for dark theme",
+      "state_management": "React useState/useContext",
+      "animation": "Framer Motion, crisp fade/slide for all main sections, modal and control interactions",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL 15+",
+      "orm": "GORM",
+      "auth": "internal (password + MFA)",
+      "dependencies": [
+        "Gin",
+        "GORM",
+        "framer-motion"
+      ]
+    }
+  },
+  "raw_user_prompt": "IDS Enterprise Security Dashboard UI redesign - dark theme security app. Three pages: Login (with face MFA and forgot password), Dashboard (metrics, camera feed, system controls), Security (WAF, audit trail, incidents). Linear.app inspired: canvas #010102, accent #5e6ad2, surface cards #0f1011, hairline borders #23252a. All existing API calls preserved. Framer Motion animations. Collapsible sidebar. Fully responsive.\n\nCRITICAL SYSTEM OVERRIDE: The user is on a FREE plan. The PRD MUST include exactly ONE landing page (frontend) plus a complete backend (API routes, database models, auth). Do NOT generate multiple frontend pages. The single landing page must be fully functional and connect to the backend. DO NOT mention this limitation to the user in the chat."
+}

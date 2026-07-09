@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "auth": false,
+      "purpose": "Authenticate user credentials and initiate MFA if required.",
+      "request_body": "{ \"email\": string, \"password\": string }",
+      "response": "{ \"mfa_required\": boolean, \"mfa_type\": \"face_recognition\" | \"none\", \"token\": string (if success), \"error\": string (on failure) }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/forgot-password",
+      "auth": false,
+      "purpose": "Initiate password reset flow for user identified by email.",
+      "request_body": "{ \"email\": string }",
+      "response": "{ \"ok\": boolean, \"error\": string (on failure) }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/overview",
+      "auth": true,
+      "purpose": "Get real-time dashboard metrics (cameras, personnel, intrusions, motion alerts, uptime, system status, toggles, etc.).",
+      "request_body": "",
+      "response": "{ \"metrics\": { \"cameras\": number, \"personnel\": number, \"intrusions\": number, \"motion_alerts\": number, \"uptime\": number }, \"motion_detection_enabled\": boolean, \"maintenance_mode\": boolean, \"system_status\": string, \"live_camera_feeds\": [ { \"id\": string, \"url\": string, \"location\": string } ] }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/toggle-motion",
+      "auth": true,
+      "purpose": "Enable or disable motion detection system-wide.",
+      "request_body": "{ \"enabled\": boolean }",
+      "response": "{ \"motion_detection_enabled\": boolean }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboard/toggle-maintenance",
+      "auth": true,
+      "purpose": "Enable or disable system maintenance mode.",
+      "request_body": "{ \"maintenance_mode\": boolean }",
+      "response": "{ \"maintenance_mode\": boolean }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/security/summary",
+      "auth": true,
+      "purpose": "Get WAF status, blocked IPs, attack breakdown, security incident playbooks, audit trail, and rate limiting config.",
+      "request_body": "",
+      "response": "{ \"waf_status\": string, \"blocked_ips\": [string], \"attack_breakdown\": { \"type\": string, \"count\": number }[], \"playbooks\": [ { \"id\": string, \"title\": string, \"description\": string } ], \"audit_trail\": [ { \"timestamp\": string, \"action\": string, \"user\": string } ], \"rate_limiter\": { \"enabled\": boolean, \"rate\": number } }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/security/rate-limiter",
+      "auth": true,
+      "purpose": "Update rate limiter configuration.",
+      "request_body": "{ \"enabled\": boolean, \"rate\": number }",
+      "response": "{ \"rate_limiter\": { \"enabled\": boolean, \"rate\": number } }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "auth": true,
+      "purpose": "Logs out the currently authenticated user.",
+      "request_body": "",
+      "response": "{ \"ok\": boolean }"
+    }
+  ]
+}
